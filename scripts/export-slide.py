@@ -218,7 +218,7 @@ def main():
 
         dest = tmp / slide
         shutil.copytree(ROOT / "slides" / slide, dest / "slides" / slide,
-                        ignore=shutil.ignore_patterns("meta.toml"))
+                        ignore=shutil.ignore_patterns("meta.toml", "script.md"))
         for rel in files:
             target = dest / rel
             if not target.exists():

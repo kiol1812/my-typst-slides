@@ -81,3 +81,7 @@ versions:
 # minimal standalone project (source, assets, used local packages, README) -> out/<slide>.zip
 export slide:
     python3 scripts/export-slide.py {{slide}}
+
+# slide pages beside the speaker script slides/<slide>/script.md -> out/<slide>-handout.pdf
+handout slide: (build slide)
+    python3 scripts/handout.py {{slide}}

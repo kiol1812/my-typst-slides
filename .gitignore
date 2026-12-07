@@ -2,3 +2,6 @@ out/*
 docs/*
 *.pdf
 !slides/*/assets/**/*.pdf
+
+# speaker scripts stay local (just handout)
+slides/*/script.md

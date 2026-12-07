@@ -29,22 +29,25 @@
 │     ├─ appendix.typ              # 選用，附錄頁
 │     ├─ meta.toml                 # 標題、日期、標籤等 metadata
 │     ├─ refs.bib                  # 參考文獻，`just fill` 也從這裡讀取論文資訊
+│     ├─ script.md                 # 選用，講稿（不進版控，`just handout` 使用）
 │     └─ assets/                   # 該 slide 專用的圖檔（論文原圖、<name>.typ 自繪圖）
 ├─ batches/<name>.txt              # batch release 的 slide 清單（每行一個 slide id）
 ├─ guides/
 │  ├─ paper-report.md              # 論文報告簡報指南
 │  ├─ figures.md                   # 圖形繪製指南（cetz / cetz-plot / fletcher）
+│  ├─ script.md                    # 講稿格式與寫法（`just handout`）
 │  └─ courses/                     # 各課程作業的頁面配置與寫法慣例（作業完成後封存，見 CLAUDE.md）
 ├─ fonts/                          # 字型（CI 與本機一致，避免缺字）
 ├─ scripts/
 │  ├─ build-index.py               # 掃描 meta.toml 產生索引
 │  ├─ fill_slide_meta.py           # 從 refs.bib 填入 slide 的標題、作者等資訊
 │  ├─ export-slide.py              # `just export`：匯出最小可編譯專案
+│  ├─ handout.py / handout.typ     # `just handout`：投影片與講稿對照 PDF
 │  └─ template_versions.py         # `just new` / `just versions`：模板可選的主題版本
 ├─ docs/                           # 不進版控：索引輸出、課程規範、論文原始檔、套件參考文件
 ├─ .claude/skills/                 # Claude Code skills（new-slide、slide-figure）
 ├─ CLAUDE.md                       # 給 Claude Code 的專案說明（架構、版本、規範）
-├─ justfile                        # build / watch / new / fill / fig / png / check / export
+├─ justfile                        # build / watch / new / fill / fig / png / check / export / handout
 └─ .github/workflows/release.yaml  # 推送 tag 時編譯並發佈
 ```
 
@@ -161,8 +164,11 @@ just fig <slide> <name>   # 單獨預覽 slides/<slide>/assets/<name>.typ -> out
 just png <slide> [ppi]    # 每頁轉成 PNG -> out/<slide>-png/
 just check <slide>        # 列出內容溢出的頁面（theme-academic 0.1.2 / 0.2.1 以上）
 just export <slide>       # 匯出最小可編譯專案 -> out/<slide>.zip
+just handout <slide>      # 投影片與講稿左右對照 -> out/<slide>-handout.pdf
 just versions             # 各模板可選的主題版本與預設版本
 ```
+
+講稿放在 `slides/<slide>/script.md`，不進版控（`.gitignore` 排除，`just export` 也不打包）。每頁 PDF 對應一個結尾帶時間的標題（如 `## 3. Method（2:30）`），格式與寫法見 `guides/script.md`。`just handout` 會先編譯簡報，再檢查講稿段數與頁數是否一致；需要 `pdfinfo`（`sudo pacman -S poppler`）。
 
 ### 發佈 release
 

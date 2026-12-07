@@ -20,6 +20,7 @@ just png <slide> [ppi]      # 每頁轉成 PNG 檢查版面 -> out/<slide>-png/
 just check <slide>          # 列出內容溢出、被擠到下一頁的頁面（theme-academic 0.1.2 / 0.2.1 以上）
 just versions               # 各模板可選的主題版本與 just new 的預設版本
 just export <slide>         # 匯出最小可編譯專案（簡報、assets、用到的本地套件版本、README）-> out/<slide>.zip
+just handout <slide>        # 投影片與講稿 slides/<slide>/script.md 左右對照 -> out/<slide>-handout.pdf（需要 pdfinfo）
 python3 scripts/build-index.py [--include-draft]   # 由各 meta.toml 產生 docs/index.md 與 docs/index.json
 typst fonts --font-path fonts | grep -i "TW-MOE"   # 確認教育部標準楷書有被載入
 ```
@@ -82,6 +83,8 @@ typst fonts --font-path fonts | grep -i "TW-MOE"   # 確認教育部標準楷書
 ## 論文報告
 
 製作或修改任何論文報告簡報時，先讀 `guides/paper-report.md` 並遵守：約 12 分鐘、內文英文且字少、先大方向再細節、必備內容與預留頁面（`TODO`）格式。使用者指定不要修改的部分不做任何更動，建議只在對話中提出。
+
+撰寫或修改講稿（`slides/<id>/script.md`，不進版控）時，先讀 `guides/script.md`：每頁 PDF 對應一個帶時間的 `##` / `###` 標題，`just handout` 依此對照。增刪投影片頁面時要同步講稿的標題順序。
 
 課程作業的論文報告（規範放在 `docs/courses/<課程>/`）以該課程規範為準，與 `guides/paper-report.md` 衝突時（頁數、時間、TODO 頁、References 頁等）依課程規範，並使用 `compact` 模板。課程若有 `guides/courses/<課程>.md`，先讀它：裡面是依該課程規範整理出的頁面配置與寫法慣例。
 
