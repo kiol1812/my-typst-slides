@@ -2,17 +2,17 @@
 #import "@local/theme-academic:0.2.1": default-palette, academic-sizes
 
 // Classical greedy meta-algorithm (Eq. 1); the evaluation function is the hand-crafted part.
-#let greedy-loop(palette: (:), sizes: academic-sizes) = {
+#let greedy-loop(spacing: (12mm, 7mm), inset: 8pt, palette: (:), sizes: academic-sizes) = {
   let p = default-palette + palette
   let hot = (stroke: 1.2pt + p.accent, fill: p.accent.lighten(88%))
   let note(body) = text(size: sizes.small, fill: p.muted, body)
   set text(size: sizes.label)
   diagram(
-    spacing: (12mm, 7mm),
+    spacing: spacing,
     node-stroke: 1.2pt + p.primary,
     node-fill: p.primary.lighten(88%),
     node-corner-radius: 4pt,
-    node-inset: 8pt,
+    node-inset: inset,
     edge-stroke: 1.2pt + p.text,
 
     node((0, 0), [Partial solution \ $S$, tags $x_v$], name: <s>),
