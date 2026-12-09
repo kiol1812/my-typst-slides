@@ -8,7 +8,6 @@
 #let _agree = (
   clustered: (0.374, 0.185, 0.113),
   uniform: (0.340, 0.180, 0.104),
-  negative: (0.166, 0.060, 0.031),
 )
 
 #let tsp-fi-agree(width: 7.5, height: 4.6, palette: (:), sizes: academic-sizes) = {
@@ -36,11 +35,9 @@
       y-label: [FI agreement],
       {
         plot.add(pts(_agree.clustered), style: (stroke: 2pt + p.primary),
-          mark: "o", mark-size: 0.14, mark-style: (fill: p.primary, stroke: none), label: [clustered, $s = +1$])
+          mark: "o", mark-size: 0.14, mark-style: (fill: p.primary, stroke: none), label: [train: clustered])
         plot.add(pts(_agree.uniform), style: (stroke: (paint: p.primary, thickness: 1.6pt, dash: "dashed")),
-          mark: "o", mark-size: 0.14, mark-style: (fill: white, stroke: 1.2pt + p.primary), label: [uniform, $s = +1$])
-        plot.add(pts(_agree.negative), style: (stroke: 2pt + p.accent),
-          mark: "o", mark-size: 0.14, mark-style: (fill: p.accent, stroke: none), label: [uniform, $s = -1$])
+          mark: "o", mark-size: 0.14, mark-style: (fill: white, stroke: 1.2pt + p.primary), label: [train: uniform])
       },
     )
   })

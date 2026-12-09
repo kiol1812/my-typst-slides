@@ -46,24 +46,24 @@
 
 #section[Problem]
 
-#slide(source: [Source: Khalil et al. (NIPS 2017), Sec. 2, p. 3 (problem definitions); MIS: Angelini & Ricci-Tersenghi (PRE 2019; Nat. Mach. Intell. 2023); examples self-drawn])[Research Problem][
+#slide(source: [Source: Khalil et al. (NIPS 2017), Sec. 2, p. 3 (problem definitions); MIS: Angelini & Ricci-Tersenghi (PRE 2019; Nat. Mach. Intell. 2023); MAXCUT example redrawn from Wikipedia "Maximum cut"; other examples self-drawn])[Research Problem][
   - Learn a *greedy meta-algorithm* for graph combinatorial problems
   - Problems: #underline[Minimum Vertex Cover (MVC)], #underline[MAXCUT], #underline[TSP], Maximum Independent Set (MIS) \
   #equal-row(
     columns: (1fr, 1.25fr, 1fr),
     gutter: 12pt,
     h => card([MAXCUT], height: h)[
-      #align(center, maxcut-instance())
+      #block(height: 3.9cm, width: 100%, align(center + horizon, maxcut-instance()))
       $max_S sum_((u, v) in C) w(u, v)$ \
       #note[cut-set $C$: edges between $S$ and $overline(S)$]
     ],
     h => card([TSP (Euclidean & non-Euclidean)], height: h)[
-      #align(center, tsp-instance())
+      #block(height: 3.9cm, width: 100%, align(center + horizon, tsp-instance()))
       min total weight of a tour \
       #note[visits every node exactly once; the paper tests 2D Euclidean]
     ],
     h => card([MIS], height: h)[
-      #align(center, mis-instance())
+      #block(height: 3.9cm, width: 100%, align(center + horizon, mis-instance()))
       $max |I|$, no edge inside $I$ \
       #note[$I = V without S$ for a minimum vertex cover $S$: $|I| = n - |S|$]
     ],
@@ -98,7 +98,7 @@
 
 #section[Background]
 
-#slide(source: [Source: Khalil et al. (NIPS 2017), Sec. 1; pointer network redrawn from Bello et al. (2017), Fig. 1; AM critique: Kool et al. (ICLR 2019), Sec. 2])[Existing Approaches & Difficulties][
+#slide(source: [Source: Khalil et al. (NIPS 2017), Sec. 1; pointer network redrawn from Bello et al. (2017), Figure 1; AM critique: Kool et al. (ICLR 2019), Sec. 2])[Existing Approaches & Difficulties][
   #{
     show table: set text(size: 17pt)
     table(
@@ -110,7 +110,7 @@
       [Exact], [Branch-and-bound, integer programming], [Optimal solution], text(fill: palette.accent)[Too slow for large instances],
       [Approximation], [Polynomial-time algorithms], [Provable ratio], text(fill: palette.accent)[Weak or no guarantees],
       [Heuristics], [Hand-designed rules], [Fast in practice], text(fill: palette.accent)[Problem-specific trial-and-error],
-      [Deep learning], [Pointer Networks#footnote[Vinyals et al., 2015; Bello et al., 2016]: seq2seq over nodes], [Learned from data], text(fill: palette.accent)[Graph-agnostic; many samples; one update per solution; padding for size],
+      [Deep learning], [Pointer Networks#footnote[Vinyals et al., 2015; Bello et al., 2017]: seq2seq over nodes], [Learned from data], text(fill: palette.accent)[Graph-agnostic; many samples; one update per solution; padding for size],
     )
   }
   #grid(
@@ -121,8 +121,9 @@
       pointer-network(),
       caption: [Pointer network (Vinyals et al., 2015); #text(fill: palette.accent)[red]: pointed to, $tack.t$: masked],
     ),
-    card([Later: AM (Kool et al., 2019), vs. S2V-DQN on TSP])[
-      *Critique of S2V-DQN*
+    [
+      *Later: Attention Model (AM)* (Kool et al., 2019) \
+      compared with S2V-DQN on TSP; its critique:
       - learns only the order; helper $h$ picks the position
       - 1-step rewards $->$ greedy behavior
       - negative reward + discount $->$ farthest-first
@@ -144,7 +145,7 @@
     inset: (x: 8pt, y: 8pt),
     fill: (x, y) => if y == 0 { palette.text } else if x == 2 { palette.primary.lighten(85%) } else if calc.odd(y) { palette.text.lighten(93%) },
     [],
-    [Pointer Network + AC#footnote[Vinyals et al., 2015; Bello et al., 2016]],
+    [Pointer Network + AC (PN-AC)#footnote[Vinyals et al., 2015; Bello et al., 2017]],
     [S2V-DQN#footnote[Khalil et al., NIPS 2017]],
     [Attention Model (AM)#footnote[Kool et al., ICLR 2019]],
     [*Encoder*], [LSTM over the node sequence], [structure2vec: aggregates neighbor embeddings #note[#link(<m1-gnn>)[(Method #sym.arrow.r)]]], [Attention, no positional encoding],
@@ -153,7 +154,7 @@
     [*Training*], [Actor-critic policy gradient], [n-step fitted Q-learning + experience replay #note[#link(<m2-learn>)[(Method #sym.arrow.r)]]], [REINFORCE + greedy-rollout baseline],
     [*RL family*], [Policy-based, on-policy], [Value-based, off-policy], [Policy-based, on-policy],
     [*Parameter update*], [Once per full solution], [Every step (n-step target)], [Once per full solution],
-    [*Problems*], [TSP], [MVC, MaxCut, TSP], [TSP, CVRP, SDVRP, OP, PCTSP],
+    [*Problems*], [TSP], [MVC, MAXCUT, TSP], [TSP, CVRP, SDVRP, OP, PCTSP],
   )
   #metadata(none) <cmp-table>
 ]
@@ -191,7 +192,7 @@
 
 #slide(source: [#link(<cmp-table>)[#sym.arrow.l Comparison table] #h(0.6em) Source: Khalil et al. (NIPS 2017), Figure 1, p. 2 (cropped); Eq. (3) p. 4; Eq. (4) p. 5])[$hat(Q)$ from Graph Embedding][
   #metadata(none) <m1-gnn>
-  #place(top + right, note[#link(<app-gnn>)[What is a GNN? App. C #sym.arrow.r]])
+  #place(top + left, dy: 10pt, note[#link(<app-gnn>)[What is a graph neural \ network (GNN)? App. C #sym.arrow.r]])
   #figure(
     image("assets/fig-1.pdf", page: 3, width: 47%),
     caption: [Two greedy iterations on MVC: embed graph + partial solution (yellow), score nodes (green), add the best (Figure 1)],
@@ -292,23 +293,21 @@
   - Same $hat(Q)$ architecture and Algorithm 1; only $h$, $c$, $t$ and features change
 ]
 
-#slide(source: src[Sec. 2, p. 3 (insertion helper); Sec. 5, p. 7 ($K$-NN graph); Appendix (configuration table; discount factor; negative reward); $K$-NN example self-drawn])[Instantiating for TSP][
+#slide(source: src[Sec. 2, p. 3 (insertion helper); Sec. 5, p. 7 ($K$-NN graph); Appendix (configuration table; discount factor; negative reward); released code: hanjun-dai/graph_comb_opt, code/s2v_tsp2d/main.py (SetSign(1)); $K$-NN example self-drawn])[Instantiating for TSP][
   #grid(
-    columns: (1fr, auto),
+    columns: (1fr, 9cm),
     column-gutter: 20pt,
     align: (left + horizon, center + horizon),
     [
       - *Graph*: complete $->$ $K$-NN graph ($K = 10$) to scale up
       - *Features*: coordinates, 0/1 tag, start / end node
       - *Helper* $h$: insert at the cheapest position
-      - *Reward*: change in tour cost; $gamma = 0.1$ \
-        #note[(MVC, MAXCUT: $gamma = 1.0$)]
-      - *Sign* $s$: $r = s dot$ insertion cost \
-        #note[$s = -1$: Eq. (5), minimize cost; $s = +1$: released code, the "negative version" the authors found better]
+      - *Reward*: change in tour cost; $gamma = 0.1$ #note[(MVC, MAXCUT: $gamma = 1.0$)]
+      - *Reward sign*: the "negative version", flipping the sign shifts focus to future rewards
     ],
-    figure(knn-graph(size: 5.4), caption: [$K$-NN graph ($K = 3$ for display); red: one node's neighbors]),
+    figure(knn-graph(size: 4.2), caption: [$K$-NN graph ($K = 3$ for display); red: one node\'s neighbors]),
   )
-  #callout(title: [Why this matters for the evidence], kind: "info")[The helper $h$ and the reward sign are hand-designed; the TSP results later separate what $hat(Q)$ learns from what they contribute.]
+  #callout(title: [Why this matters for the evidence], kind: "info")[The helper $h$ is hand-designed, so $hat(Q)$ only learns the insertion order; the TSP results later check which order it learned.]
 ]
 
 #section[Evidence]
@@ -334,8 +333,8 @@
     ],
     h => card([Random $d$-regular], height: h)[
       #block(height: 3.4cm, width: 100%, align(center + horizon, rrg-sample()))
-      Every node has degree exactly $d$ \
-      #note[MIS benchmark: $d = 3, 5, 20, 100$ (Angelini et al.)]
+      $d$-RRG: every node has degree exactly $d$ \
+      #note[MIS benchmark: $d = 3, 5, 20, 100$ (Angelini & Ricci-Tersenghi)]
     ],
   )
   - *Size*: $|V|$ drawn uniformly from a range (e.g. 50–100), then the graph is sampled
@@ -351,7 +350,7 @@
     inset: (x: 7pt, y: 6pt),
     [*Experiment*], [*S2V-DQN trained on*], [*Tested on*], [*Compared with*], [*Metric*],
     [TSP], [2D, 15–20 nodes: \ clustered / uniform], [Kool test set: uniform, \ $n = 20, 50, 100$ (10k each)], [AM (greedy, sampling); \ farthest / random insertion], [tour length],
-    [MIS], [BA, 15–20 nodes \ (MVC model, $m = 4$)], [$d$-RRG, $d = 3, 5, 20, 100$; \ $n = 1000$ (greedy to $10^5$)], [RV GA (random); \ DGA (min-degree)], [density / bound],
+    [MIS], [BA, 15–20 nodes \ (MVC model, $m = 4$); \ $d$-RRG, $d = 20$, 40–100], [$d$-RRG, $d = 3, 5, 20, 100$; \ $n = 1000$ (greedy to $10^5$); \ $d = 20$ also $n = 50, 100$], [RV GA (random); \ DGA (min-degree)], [density / bound],
     [MAXCUT \ #note[#link(<app-gen>)[App. F #sym.arrow.r] #h(0.3em) #link(<app-time>)[App. G #sym.arrow.r]]], [ER / BA, 15–20 / 40–50 nodes], [ER / BA up to 1000–1200 \ (100 graphs per size)], [SDP; MaxcutApprox; \ MILP (HiGHS)], [ratio, time],
   )
   - *Train small* (15–50 nodes), *test larger or on a shifted distribution*
@@ -370,13 +369,13 @@
   ]
 ]
 
-#slide(source: [Source: Khalil et al. (NIPS 2017), Table 2, Figure 2, Table 3; own experiments on Kool et al. (ICLR 2019) test set (seed 1234, 10,000 instances per $n$); Concorde and Dai et al. rows: Kool et al., Table 1])[2D Points (1): TSP Tour Length][
+#slide(source: [Source: Khalil et al. (NIPS 2017), Table 2, Figure 2, Table 3; own experiments on Kool et al. (ICLR 2019) test set (seed 1234, 10,000 instances per $n$); Concorde and Khalil et al. rows: Kool et al., Table 1 (listed there as Dai et al., 2017)])[2D Points (1): TSP Tour Length][
   #equal-row(
     columns: (0.75fr, 1.5fr),
     gutter: 12pt,
     h => card([Paper], height: h)[
       - Clustered: ratio 1.07–1.11 up to 1200 nodes #note[(Table 2)]
-      - Random: Farthest, 2-opt on par #note[(Figure 2)]
+      - Random: farthest insertion, 2-opt on par #note[(Figure 2)]
       - TSPLIB: 1.0475, best of all #note[#link(<app-real>)[(Table 3, App. H #sym.arrow.r)]]
       #metadata(none) <tsp-length>
     ],
@@ -391,7 +390,7 @@
         [AM, greedy], [3.847], [5.790], [8.102],
         [S2V-DQN, train uniform], [3.918], [6.010], [8.369],
         [S2V-DQN, train clustered], [3.926], [6.013], [8.379],
-        [#note[Dai et al. as reported by Kool]], [#note[3.89]], [#note[5.99]], [#note[8.31]],
+        [#note[Khalil et al., reported by Kool]], [#note[3.89]], [#note[5.99]], [#note[8.31]],
         [Farthest insertion], [3.928], [6.019], [8.357],
         [Random insertion], [4.003], [6.132], [8.517],
       )
@@ -406,18 +405,17 @@
     columns: (auto, 1fr),
     column-gutter: 20pt,
     align: (center + horizon, left + horizon),
-    figure(tsp-fi-agree(width: 10, height: 6), caption: [Steps choosing the FI node; legend: train data, sign $s$]),
+    figure(tsp-fi-agree(width: 10, height: 6), caption: [Steps choosing the FI node; legend: training data]),
     [
       *Claim (Kool et al.)*: S2V-DQN behaves like farthest insertion (FI)
       - *Overall: yes*: length within $plus.minus 0.03$ of FI; 38–53% of tours shorter
       - *Step-wise: no*: 34–37% same choice at $n = 20$, 10–11% at $n = 100$
-      - *Sign $s = -1$* (Eq. (5)): 3–17%; worse than random insertion for $n >= 50$ #note[(all others: $s = +1$, released code)]
     ],
   )
-  #callout(title: [Takeaway], kind: "info")[Much of the quality comes from the insertion helper $h$: the $s = -1$ model, best at step 100 (almost untrained), still beats random insertion at $n = 20$. AM has no such helper: it appends to the tour end.]
+  #callout(title: [Takeaway], kind: "info")[Same length as FI, different choices: S2V-DQN learned another insertion order. Its position is still fixed by the hand-designed helper $h$; AM has no such helper: it appends to the tour end.]
 ]
 
-#slide(source: [Source: own experiments, $n = 1000$, 10 graphs per $d$; benchmark and bounds: Angelini & Ricci-Tersenghi (PRE 2019, Table I; Nat. Mach. Intell. 2023, Fig. 1)])[d-RRG (1): MIS vs. Greedy Baselines][
+#slide(source: [Source: own experiments, $n = 1000$, 10 graphs per $d$; benchmark and bounds: Angelini & Ricci-Tersenghi (PRE 2019, Table I; Nat. Mach. Intell. 2023, Figure 1)])[$d$-RRG (1): MIS vs. Greedy Baselines][
   #grid(
     columns: (auto, 1fr),
     column-gutter: 20pt,
@@ -427,8 +425,11 @@
       *Setup*
       - MVC model (BA 15–20), no retraining: \
         $I = V without S$
-      - Score $=$ density / best-known bound \
+      - Score $= rho \/ rho^*$, density $rho = abs(I) \/ n$ \
         #note[$<= 1$, higher is better (not $R$ of p. 2)]
+      - Bound $rho^*$ (max. density):
+        - $d = 3, 5$: McKay upper bound
+        - $d = 20, 100$: 1RSB $rho_max$
       *Reading*
       - Easy ($d = 3, 5$): slightly above DGA
       - Hard ($d = 20, 100$): below RV GA; fill $approx$ RV GA
@@ -438,7 +439,7 @@
   )
 ]
 
-#slide(source: [Source: own experiments; MVC training resumed to 200k steps (paper 1M); MIS at $n = 1000$, 10 graphs per $d$; Wormald (1995) via Angelini & Ricci-Tersenghi (PRE 2019)])[d-RRG (2): Checkpoint Drift Out of Distribution][
+#slide(source: [Source: own experiments; MVC training resumed to 200k steps (paper 1M); MIS at $n = 1000$, 10 graphs per $d$; Wormald (1995) via Angelini & Ricci-Tersenghi (PRE 2019)])[$d$-RRG (2): Checkpoint Drift Out of Distribution][
   #table(
     columns: (1.4fr, 1.3fr, 1fr, 1fr, 1fr),
     align: (left + horizon,) + (center + horizon,) * 4,
@@ -452,7 +453,34 @@
   - *In distribution*: validation flat (optimum 10.585, ratio already 1.0009)
   - *Out of distribution*: $d = 20$ density 0.097 $->$ 0.161 $->$ 0.159, not monotone
   - Validation on $DD$ cannot pick a model for another distribution
-  #callout(title: [Pitfall in the benchmark table], kind: "warn")[PRE Table I: RV GA $= 0.1512$ at $d = 20$; Wormald's formula gives $0.1395$, matching ours at $n = 10^5$ ($0.1395$). $0.1512 approx ln(d + 1) \/ d$, the Erdős–Rényi result.]
+  #metadata(none) <mis-drift>
+  #align(right, note[#link(<app-pitfall>)[RV GA in the benchmark table: App. I #sym.arrow.r]])
+]
+
+#slide(source: [Source: own experiments; MVC retrained on $d$-RRG ($d = 20$), 50k steps per model, checkpoint picked by $d$-RRG validation; MIS density, 20 graphs at $n = 50$, otherwise 10 graphs per setting])[$d$-RRG (3): Training on $d$-RRG][
+  #table(
+    columns: (1.9fr, 1fr, 1fr, 1fr, 1fr),
+    align: (left + horizon,) + (center + horizon,) * 4,
+    [*Model* (training data, step)], [$d = 20$ \ $n = 50$], [$d = 20$ \ $n = 100$], [$d = 20$ \ $n = 1000$], [$d = 100$ \ $n = 1000$],
+    [DGA], [0.1450], [0.1640], [*0.1727*], [*0.0546*],
+    [RV GA], [0.1200], [0.1330], [0.1397], [0.0437],
+    [S2V-DQN, BA 15–20, 37.8k], [–], [0.1640], [0.1608], [0.0223],
+    [S2V-DQN, $d$-RRG 40–50, 20.1k], [*0.1530*], [0.1340], [0.1082], [0.0148],
+    [S2V-DQN, $d$-RRG 40–50, 48.3k], [0.1520], [*0.1680*], [0.1661], [0.0296],
+    [S2V-DQN, $d$-RRG 80–100, 48k], [0.1510], [0.1640], [0.1579], [0.0238],
+  )
+  #grid(
+    columns: (1.1fr, 1fr),
+    column-gutter: 16pt,
+    align: horizon,
+    [
+      - *Near training size* ($n <= 100$): \ ties or beats DGA
+      - *$n = 1000$*: below DGA ($-4%$, $-9%$) \
+        *$d = 100$*: below RV GA
+      - *Drift again*: validation 38.66 $->$ 38.52, \ $n = 1000$: 0.108 $->$ 0.166
+    ],
+    callout(title: [Takeaway], kind: "info")[Training on the test degree narrows the gap: distribution shift matters. But quality still drops with $n$ and varies by checkpoint: no "no degradation as $n$ grows" (Angelini).],
+  )
 ]
 
 #section[Summary]
@@ -474,11 +502,12 @@
     card([TSP: 2D points (vs. AM, Kool test set)])[
       - Length $approx$ farthest insertion; AM greedy 2–4% shorter
       - Step-wise only 10–37% same as FI: another insertion order
-      - Quality relies on the insertion helper $h$ and the reward sign
+      - Only the order is learned; the helper $h$ picks the position
     ],
     card([MIS: $d$-RRG (vs. greedy, Angelini benchmark)])[
       - Easy ($d = 3, 5$): slightly above DGA
-      - Hard ($d = 20, 100$): below random greedy
+      - Hard ($d = 20, 100$): below RV GA
+      - Trained on $d$-RRG: $>=$ DGA only at $n <= 100$
       - In-distribution validation cannot pick models for other $DD$
     ],
   )

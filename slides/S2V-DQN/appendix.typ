@@ -81,7 +81,7 @@
   )
 ]
 
-#slide(source: [#link(<inst-dist>)[#sym.arrow.l Back to distributions] #h(0.6em) Source: Khalil et al. (NIPS 2017), Figure 2(a), p. 8 (cropped); Sec. 5 Instance generation, PN-AC, Baselines, Validation and Testing, pp. 6–7; Sec. 5.1, p. 8; Table 2 (MVC row, values unchanged) and Sec. 5.2, p. 8])[Appendix D: ER / BA Graphs, MVC (Paper)][
+#slide(source: [#link(<inst-dist>)[#sym.arrow.l Back to distributions] #h(0.6em) Source: Khalil et al. (NIPS 2017), Figure 2(a), p. 8 (cropped); Sec. 5 Instance generation, PN-AC, Baselines, Validation and Testing, pp. 6–7; Sec. 5.1, p. 8; Table 2 (MVC row, values unchanged) and Sec. 5.2, p. 8])[Appendix D: MVC on ER / BA (Paper)][
   #metadata(none) <app-mvc>
   #set text(size: 15pt)
   #equal-row(
@@ -114,7 +114,7 @@
   ]
 ]
 
-#slide(source: [#link(<inst-dist>)[#sym.arrow.l Back to distributions] #h(0.6em) Source: own reproduction (100 test graphs per size; 100k training steps vs. paper's 800k); paper values: Khalil et al. (NIPS 2017), Appendix Tables D.3–D.4])[Appendix E: MAXCUT Reproduction (ER / BA)][
+#slide(source: [#link(<inst-dist>)[#sym.arrow.l Back to distributions] #h(0.6em) Source: own reproduction (100 test graphs per size; 100k training steps vs. paper\'s 800k); paper values: Khalil et al. (NIPS 2017), Appendix Tables D.3–D.4])[Appendix E: MAXCUT on ER / BA (Reproduction)][
   #metadata(none) <app-maxcut>
   #grid(
     columns: (1fr, 1fr),
@@ -189,11 +189,26 @@
       [MVC], [MemeTracker], [*1.0021*], [1.2220 (MVCApprox-Greedy)], [1.4080 (MVCApprox)],
       [MAXCUT], [Physics], [*1.0223*], [1.2825 (MaxcutApprox)], [1.8996 (SDP)],
       ours[MAXCUT, ours], ours[3D $plus.minus 1$ spin glass], ours[*1.0241*], ours[1.0262 (SDP)], ours[1.3279 (MaxcutApprox)],
-      [TSP], [TSPLIB], [*1.0475*], [1.0800 (Farthest)], [1.0947 (2-opt)],
+      [TSP], [TSPLIB], [*1.0475*], [1.0800 (Farthest insertion)], [1.0947 (2-opt)],
     ),
     caption: [Average approximation ratio on public benchmark / real-world instances. Black: paper (Table 3); #text(fill: palette.accent)[red: ours]],
   )
   - Ours: 10 toroidal $5 times 5 times 5$ instances (125 nodes), MILP proves all optimal
   - S2V-DQN 1.024 $approx$ paper 1.022, but SDP 1.026 vs. paper 1.90: the paper's SDP looks weak
   - MemeTracker and TSPLIB not reproduced
+]
+
+#slide(source: [#link(<mis-drift>)[#sym.arrow.l Back to checkpoint drift] #h(0.6em) Source: Angelini & Ricci-Tersenghi (PRE 2019), Table I; Wormald (1995) via Angelini & Ricci-Tersenghi (PRE 2019); own experiments, RV GA at $n = 10^5$])[Appendix I: Pitfall in the MIS Benchmark Table][
+  #metadata(none) <app-pitfall>
+  #table(
+    columns: (2fr, 1fr),
+    align: (left + horizon, center + horizon),
+    [*RV GA density, $d = 20$*], [*Value*],
+    [PRE Table I], [0.1512],
+    [Wormald's formula ($d$-regular)], [0.1395],
+    [Ours, $n = 10^5$], [0.1395],
+    [$ln(d + 1) \/ d$ (Erdős–Rényi)], [0.1522],
+  )
+  - Our measurement matches Wormald's formula, not the table
+  - The table value is close to the Erdős–Rényi result
 ]
